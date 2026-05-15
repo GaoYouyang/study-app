@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于我 - 简单多页面网站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>简单多页面网站</h1>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a class="active" href="about.html">关于我</a>
+      <a href="courses.html">课程</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <p class="eyebrow">About Page</p>
+    <h2>关于我</h2>
+    <p>
+      这里是“关于我”页面。它和首页是两个不同的 HTML 文件，
+      但是通过顶部导航栏的链接互相跳转。
+    </p>
+
+    <div class="note">
+      <strong>代码重点：</strong>
+      这个页面文件叫 <code>about.html</code>，所以首页里写
+      <code>&lt;a href="about.html"&gt;</code> 就能跳到这里。
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><a href="index.html">返回首页</a></p>
+  </footer>
+</body>
+</html>
