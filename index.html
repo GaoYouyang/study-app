@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习小程序</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #637083;
+      --line: #d7dde7;
+      --paper: #fbfcff;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-dark: #0b5f59;
+      --soft: #e8f6f3;
+      --warn: #b45309;
+      --wrong: #b91c1c;
+      --right: #047857;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(15, 118, 110, 0.08), rgba(255, 255, 255, 0) 280px),
+        var(--paper);
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: white;
+      background: var(--accent);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    button.secondary:hover {
+      background: #f4f7fb;
+    }
+
+    button.ghost {
+      color: var(--muted);
+      background: transparent;
+      padding: 8px 10px;
+    }
+
+    button.ghost:hover {
+      color: var(--ink);
+      background: #edf2f7;
+    }
+
+    .app {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 6px;
+      font-size: clamp(28px, 5vw, 48px);
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(92px, 1fr));
+      gap: 10px;
+      min-width: min(100%, 360px);
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 14px 35px rgba(28, 36, 48, 0.07);
+    }
+
+    .study-panel {
+      padding: 22px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 8px;
+      background: #edf2f7;
+    }
+
+    .tab {
+      min-width: 72px;
+      color: var(--muted);
+      background: transparent;
+      padding: 8px 12px;
+    }
+
+    .tab.active {
+      color: var(--ink);
+      background: white;
+      box-shadow: 0 1px 4px rgba(28, 36, 48, 0.12);
+    }
+
+    .card {
+      display: grid;
+      min-height: 320px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfb);
+      text-align: center;
+    }
+
+    .card small {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .card h2 {
+      margin: 16px 0 10px;
+      font-size: clamp(28px, 8vw, 64px);
+      letter-spacing: 0;
+    }
+
+    .card p {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .answer {
+      display: none;
+    }
+
+    .answer.visible {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      width: min(100%, 520px);
+      margin: 22px auto 0;
+    }
+
+    .option {
+      width: 100%;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: white;
+      text-align: left;
+    }
+
+    .option.correct {
+      color: white;
+      background: var(--right);
+      border-color: var(--right);
+    }
+
+    .option.incorrect {
+      color: white;
+      background: var(--wrong);
+      border-color: var(--wrong);
+    }
+
+    .message {
+      min-height: 28px;
+      margin-top: 14px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    aside {
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .section h3 {
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .deck-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .deck-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: white;
+      text-align: left;
+    }
+
+    .deck-item.active {
+      border-color: var(--accent);
+      background: var(--soft);
+    }
+
+    .deck-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .add-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .add-form input,
+    .add-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: #fbfcff;
+    }
+
+    .add-form textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8edf4;
+    }
+
+    .progress {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 22px;
+    }
+
+    @media (max-width: 820px) {
+      header,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        display: grid;
+      }
+
+      .stats {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>学习小程序</h1>
+        <p class="subtitle">用卡片记知识点，用小测验检查掌握情况。你的新增卡片会保存在本机浏览器里。</p>
+      </div>
+      <div class="stats" aria-label="学习统计">
+        <div class="stat">
+          <strong id="learnedCount">0</strong>
+          <span>已学习</span>
+        </div>
+        <div class="stat">
+          <strong id="correctCount">0</strong>
+          <span>答对</span>
+        </div>
+        <div class="stat">
+          <strong id="accuracy">0%</strong>
+          <span>正确率</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="panel study-panel">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="学习模式">
+            <button class="tab active" type="button" data-mode="flashcard">卡片</button>
+            <button class="tab" type="button" data-mode="quiz">测验</button>
+            <button class="tab" type="button" data-mode="review">错题</button>
+          </div>
+          <button class="secondary" type="button" id="shuffleBtn">随机一题</button>
+        </div>
+
+        <div class="progress-bar" aria-label="当前进度">
+          <div class="progress" id="progressBar"></div>
+        </div>
+
+        <div id="studyArea" class="card" aria-live="polite"></div>
+        <p id="message" class="message"></p>
+      </div>
+
+      <aside class="panel">
+        <div class="section">
+          <h3>课程</h3>
+          <div class="deck-list" id="deckList"></div>
+        </div>
+
+        <div class="section">
+          <h3>添加卡片</h3>
+          <form class="add-form" id="addForm">
+            <input id="termInput" name="term" type="text" placeholder="知识点，例如：变量" autocomplete="off" required>
+            <textarea id="definitionInput" name="definition" placeholder="解释，例如：用于保存数据的名字。" required></textarea>
+            <button type="submit">添加到当前课程</button>
+          </form>
+          <p class="hint">适合背单词、记概念、复习课堂知识。</p>
+        </div>
+
+        <div class="section">
+          <h3>管理</h3>
+          <button class="secondary" type="button" id="resetBtn">重置学习记录</button>
+          <p class="hint">只会清空进度和错题，不删除你添加的卡片。</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const defaultDecks = [
+      {
+        id: "english",
+        name: "英语单词",
+        cards: [
+          { term: "apple", definition: "苹果" },
+          { term: "library", definition: "图书馆" },
+          { term: "practice", definition: "练习；实践" },
+          { term: "curious", definition: "好奇的" }
+        ]
+      },
+      {
+        id: "programming",
+        name: "编程基础",
+        cards: [
+          { term: "变量", definition: "给数据起的名字，方便后续读取和修改。" },
+          { term: "函数", definition: "一段可以重复调用的代码，通常负责完成一个明确任务。" },
+          { term: "数组", definition: "按顺序存放多个数据的结构。" },
+          { term: "条件判断", definition: "根据条件是否成立，选择执行不同代码。" }
+        ]
+      },
+      {
+        id: "math",
+        name: "数学概念",
+        cards: [
+          { term: "质数", definition: "只能被 1 和它本身整除的自然数。" },
+          { term: "平均数", definition: "一组数相加后除以数量得到的值。" },
+          { term: "方程", definition: "含有未知数的等式。" },
+          { term: "面积", definition: "平面图形所占区域的大小。" }
+        ]
+      }
+    ];
+
+    const state = {
+      mode: "flashcard",
+      activeDeckId: "english",
+      cardIndex: 0,
+      answerVisible: false,
+      selectedAnswer: null,
+      notice: "",
+      quizCardKey: "",
+      quizOptions: [],
+      decks: loadDecks(),
+      progress: loadProgress()
+    };
+
+    const studyArea = document.querySelector("#studyArea");
+    const message = document.querySelector("#message");
+    const deckList = document.querySelector("#deckList");
+    const progressBar = document.querySelector("#progressBar");
+    const learnedCount = document.querySelector("#learnedCount");
+    const correctCount = document.querySelector("#correctCount");
+    const accuracy = document.querySelector("#accuracy");
+
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.mode = button.dataset.mode;
+        state.answerVisible = false;
+        state.selectedAnswer = null;
+        state.notice = "";
+        state.quizOptions = [];
+        render();
+      });
+    });
+
+    document.querySelector("#shuffleBtn").addEventListener("click", () => {
+      const cards = currentCards();
+      if (!cards.length) return;
+      state.cardIndex = Math.floor(Math.random() * cards.length);
+      state.answerVisible = false;
+      state.selectedAnswer = null;
+      state.notice = "";
+      state.quizOptions = [];
+      render();
+    });
+
+    document.querySelector("#resetBtn").addEventListener("click", () => {
+      state.progress = { learned: 0, correct: 0, attempts: 0, wrongCards: [] };
+      saveProgress();
+      render();
+    });
+
+    document.querySelector("#addForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const term = document.querySelector("#termInput").value.trim();
+      const definition = document.querySelector("#definitionInput").value.trim();
+      if (!term || !definition) return;
+
+      activeDeck().cards.push({ term, definition });
+      saveDecks();
+      event.target.reset();
+      state.cardIndex = activeDeck().cards.length - 1;
+      state.mode = "flashcard";
+      state.answerVisible = false;
+      state.notice = "已添加，马上复习这一张。";
+      render();
+    });
+
+    function loadDecks() {
+      const saved = localStorage.getItem("study-app-decks");
+      return saved ? JSON.parse(saved) : structuredClone(defaultDecks);
+    }
+
+    function saveDecks() {
+      localStorage.setItem("study-app-decks", JSON.stringify(state.decks));
+    }
+
+    function loadProgress() {
+      const saved = localStorage.getItem("study-app-progress");
+      return saved ? JSON.parse(saved) : { learned: 0, correct: 0, attempts: 0, wrongCards: [] };
+    }
+
+    function saveProgress() {
+      localStorage.setItem("study-app-progress", JSON.stringify(state.progress));
+    }
+
+    function activeDeck() {
+      return state.decks.find((deck) => deck.id === state.activeDeckId) || state.decks[0];
+    }
+
+    function currentCards() {
+      if (state.mode !== "review") return activeDeck().cards;
+      return activeDeck().cards.filter((card) => {
+        return state.progress.wrongCards.includes(cardKey(card));
+      });
+    }
+
+    function currentCard() {
+      const cards = currentCards();
+      if (!cards.length) return null;
+      state.cardIndex = Math.min(state.cardIndex, cards.length - 1);
+      return cards[state.cardIndex];
+    }
+
+    function cardKey(card) {
+      return `${state.activeDeckId}:${card.term}`;
+    }
+
+    function render() {
+      renderTabs();
+      renderStats();
+      renderDecks();
+      renderStudyArea();
+    }
+
+    function renderTabs() {
+      document.querySelectorAll(".tab").forEach((button) => {
+        button.classList.toggle("active", button.dataset.mode === state.mode);
+      });
+    }
+
+    function renderStats() {
+      learnedCount.textContent = state.progress.learned;
+      correctCount.textContent = state.progress.correct;
+      const rate = state.progress.attempts
+        ? Math.round((state.progress.correct / state.progress.attempts) * 100)
+        : 0;
+      accuracy.textContent = `${rate}%`;
+    }
+
+    function renderDecks() {
+      deckList.innerHTML = "";
+      state.decks.forEach((deck) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `deck-item${deck.id === state.activeDeckId ? " active" : ""}`;
+        button.innerHTML = `<strong>${deck.name}</strong><span>${deck.cards.length} 张</span>`;
+        button.addEventListener("click", () => {
+          state.activeDeckId = deck.id;
+          state.cardIndex = 0;
+          state.answerVisible = false;
+          state.selectedAnswer = null;
+          state.notice = "";
+          state.quizOptions = [];
+          render();
+        });
+        deckList.appendChild(button);
+      });
+    }
+
+    function renderStudyArea() {
+      const cards = currentCards();
+      const card = currentCard();
+      const progress = cards.length ? ((state.cardIndex + 1) / cards.length) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+      message.textContent = state.notice;
+
+      if (!card) {
+        studyArea.innerHTML = `<div class="empty">这里暂时没有卡片。可以先添加一张，或切换到其他课程。</div>`;
+        return;
+      }
+
+      if (state.mode === "quiz") {
+        renderQuiz(card);
+      } else {
+        renderFlashcard(card, state.mode === "review" ? "错题复习" : activeDeck().name);
+      }
+    }
+
+    function renderFlashcard(card, label) {
+      studyArea.innerHTML = `
+        <div>
+          <small>${label} · ${state.cardIndex + 1}</small>
+          <h2>${escapeHtml(card.term)}</h2>
+          <p class="answer ${state.answerVisible ? "visible" : ""}">${escapeHtml(card.definition)}</p>
+          <div class="actions">
+            <button type="button" id="showAnswerBtn">${state.answerVisible ? "收起答案" : "显示答案"}</button>
+            <button class="secondary" type="button" id="knowBtn">我记住了</button>
+            <button class="secondary" type="button" id="nextBtn">下一张</button>
+          </div>
+        </div>
+      `;
+
+      document.querySelector("#showAnswerBtn").addEventListener("click", () => {
+        state.answerVisible = !state.answerVisible;
+        renderStudyArea();
+      });
+
+      document.querySelector("#knowBtn").addEventListener("click", () => {
+        state.progress.learned += 1;
+        state.progress.wrongCards = state.progress.wrongCards.filter((key) => key !== cardKey(card));
+        saveProgress();
+        nextCard();
+        message.textContent = "不错，继续保持节奏。";
+      });
+
+      document.querySelector("#nextBtn").addEventListener("click", nextCard);
+    }
+
+    function renderQuiz(card) {
+      const key = cardKey(card);
+      if (state.quizCardKey !== key || !state.quizOptions.length) {
+        state.quizCardKey = key;
+        state.quizOptions = buildOptions(card);
+      }
+      const options = state.quizOptions;
+      studyArea.innerHTML = `
+        <div>
+          <small>${activeDeck().name} · 测验</small>
+          <h2>${escapeHtml(card.term)}</h2>
+          <p>选择正确解释</p>
+          <div class="quiz-options">
+            ${options.map((option) => {
+              const selected = state.selectedAnswer === option;
+              const isCorrect = state.selectedAnswer && option === card.definition;
+              const className = isCorrect ? "option correct" : selected ? "option incorrect" : "option";
+              return `<button class="${className}" type="button" data-option="${escapeAttribute(option)}">${escapeHtml(option)}</button>`;
+            }).join("")}
+          </div>
+          <div class="actions">
+            <button class="secondary" type="button" id="nextBtn">下一题</button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".option").forEach((button) => {
+        button.addEventListener("click", () => checkAnswer(card, button.dataset.option));
+      });
+      document.querySelector("#nextBtn").addEventListener("click", nextCard);
+    }
+
+    function buildOptions(card) {
+      const choices = activeDeck().cards
+        .map((item) => item.definition)
+        .filter((definition) => definition !== card.definition)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      return [card.definition, ...choices].sort(() => Math.random() - 0.5);
+    }
+
+    function checkAnswer(card, answer) {
+      if (state.selectedAnswer) return;
+      state.selectedAnswer = answer;
+      state.progress.attempts += 1;
+      if (answer === card.definition) {
+        state.progress.correct += 1;
+        state.progress.learned += 1;
+        state.progress.wrongCards = state.progress.wrongCards.filter((key) => key !== cardKey(card));
+        state.notice = "答对了。";
+      } else {
+        const key = cardKey(card);
+        if (!state.progress.wrongCards.includes(key)) state.progress.wrongCards.push(key);
+        state.notice = `答错了，正确答案是：${card.definition}`;
+      }
+      saveProgress();
+      render();
+    }
+
+    function nextCard() {
+      const cards = currentCards();
+      if (!cards.length) return;
+      state.cardIndex = (state.cardIndex + 1) % cards.length;
+      state.answerVisible = false;
+      state.selectedAnswer = null;
+      state.notice = "";
+      state.quizOptions = [];
+      saveProgress();
+      render();
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function escapeAttribute(value) {
+      return escapeHtml(value).replace(/`/g, "&#096;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
